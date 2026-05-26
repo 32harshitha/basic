@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshitha — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav__brand">
+      <span class="nav__logo">H<span class="nav__logo-accent">.</span></span>
+    </div>
+    <ul class="nav__links">
+      <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+      <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+      <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
+      <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-toggle__icon theme-toggle__icon--dark">🌙</span>
+        <span class="theme-toggle__icon theme-toggle__icon--light">☀️</span>
+      </button>
+      <a href="#contact" class="btn btn--outline">Hire Me</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="about">
+    <div class="hero__bg-grid" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow animate-fade-in">Frontend Developer · Tirupati, IN</p>
+      <h1 class="hero__title animate-slide-up">
+        <span class="hero__title-line">Building</span>
+        <span class="hero__title-line hero__title-line--accent">Beautiful</span>
+        <span class="hero__title-line">Web Experiences</span>
+      </h1>
+      <p class="hero__bio animate-fade-in-delay">
+        I craft pixel-perfect, performant interfaces with modern HTML, CSS &amp; JavaScript —
+        turning complex ideas into clean, accessible code.
+      </p>
+      <div class="hero__cta animate-fade-in-delay-2">
+        <a href="#projects" class="btn btn--primary">View Projects</a>
+        <a href="#contact" class="btn btn--ghost">Let's Talk →</a>
+      </div>
+    </div>
+    <div class="hero__visual animate-float" aria-hidden="true">
+      <div class="hero__code-block">
+        <div class="hero__code-header">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+          <span class="hero__code-title">portfolio.css</span>
+        </div>
+        <pre class="hero__code"><code><span class="token-selector">.developer</span> {
+  <span class="token-property">passion</span>: <span class="token-value">infinite</span>;
+  <span class="token-property">coffee</span>: <span class="token-value">always</span>;
+  <span class="token-property">learning</span>: <span class="token-value">never-stop</span>;
+  <span class="token-property">bugs</span>: <span class="token-value">/* fixing... */</span>;
+}</code></pre>
+      </div>
+      <div class="hero__badge hero__badge--react">⚛ React</div>
+      <div class="hero__badge hero__badge--node">⬡ Node.js</div>
+      <div class="hero__badge hero__badge--css">🎨 CSS</div>
+    </div>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <span>scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section skills" id="skills">
+    <div class="section__container">
+      <div class="section__header">
+        <span class="section__label">What I Know</span>
+        <h2 class="section__title">Skills &amp; Tools</h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skill-card skill-card--featured animate-reveal">
+          <div class="skill-card__icon">🌐</div>
+          <h3 class="skill-card__name">HTML / CSS</h3>
+          <p class="skill-card__desc">Semantic markup, Grid, Flexbox, animations, accessibility</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:92%"></div></div>
+          <span class="skill-card__level">Advanced</span>
+        </div>
+        <div class="skill-card animate-reveal" style="--delay:0.1s">
+          <div class="skill-card__icon">⚡</div>
+          <h3 class="skill-card__name">JavaScript</h3>
+          <p class="skill-card__desc">ES6+, DOM manipulation, async/await, APIs</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:80%"></div></div>
+          <span class="skill-card__level">Intermediate</span>
+        </div>
+        <div class="skill-card animate-reveal" style="--delay:0.2s">
+          <div class="skill-card__icon">⚛</div>
+          <h3 class="skill-card__name">React</h3>
+          <p class="skill-card__desc">Components, hooks, state management, routing</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:72%"></div></div>
+          <span class="skill-card__level">Intermediate</span>
+        </div>
+        <div class="skill-card animate-reveal" style="--delay:0.3s">
+          <div class="skill-card__icon">⬡</div>
+          <h3 class="skill-card__name">Node.js</h3>
+          <p class="skill-card__desc">REST APIs, Express, server-side rendering</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:65%"></div></div>
+          <span class="skill-card__level">Intermediate</span>
+        </div>
+        <div class="skill-card animate-reveal" style="--delay:0.4s">
+          <div class="skill-card__icon">🐙</div>
+          <h3 class="skill-card__name">Git / GitHub</h3>
+          <p class="skill-card__desc">Version control, branching, pull requests</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:78%"></div></div>
+          <span class="skill-card__level">Intermediate</span>
+        </div>
+        <div class="skill-card animate-reveal" style="--delay:0.5s">
+          <div class="skill-card__icon">🔷</div>
+          <h3 class="skill-card__name">TypeScript</h3>
+          <p class="skill-card__desc">Types, interfaces, generics — actively learning</p>
+          <div class="skill-card__bar"><div class="skill-card__fill" style="--fill:45%"></div></div>
+          <span class="skill-card__level">Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section projects" id="projects">
+    <div class="section__container">
+      <div class="section__header">
+        <span class="section__label">What I've Built</span>
+        <h2 class="section__title">Projects</h2>
+      </div>
+      <div class="projects__grid">
+
+        <article class="project-card project-card--large animate-reveal">
+          <div class="project-card__image project-card__image--1">
+            <div class="project-card__overlay">
+              <a href="#" class="project-card__link">View Live ↗</a>
+              <a href="#" class="project-card__link project-card__link--gh">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">REST API</span>
+            </div>
+            <h3 class="project-card__title">E-Commerce Dashboard</h3>
+            <p class="project-card__desc">Full-stack dashboard with product management, analytics charts, and real-time inventory tracking built with React and Express.</p>
+          </div>
+        </article>
+
+        <article class="project-card animate-reveal" style="--delay:0.15s">
+          <div class="project-card__image project-card__image--2">
+            <div class="project-card__overlay">
+              <a href="#" class="project-card__link">View Live ↗</a>
+              <a href="#" class="project-card__link project-card__link--gh">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS Grid</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <h3 class="project-card__title">Weather App</h3>
+            <p class="project-card__desc">Real-time weather with OpenWeather API, animated icons, and a 5-day forecast view.</p>
+          </div>
+        </article>
+
+        <article class="project-card animate-reveal" style="--delay:0.3s">
+          <div class="project-card__image project-card__image--3">
+            <div class="project-card__overlay">
+              <a href="#" class="project-card__link">View Live ↗</a>
+              <a href="#" class="project-card__link project-card__link--gh">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__tags">
+              <span class="tag">React</span>
+              <span class="tag">Tailwind</span>
+            </div>
+            <h3 class="project-card__title">Task Manager</h3>
+            <p class="project-card__desc">Kanban-style task manager with drag-and-drop, priorities, and local persistence.</p>
+          </div>
+        </article>
+
+        <article class="project-card project-card--wide animate-reveal" style="--delay:0.45s">
+          <div class="project-card__image project-card__image--4">
+            <div class="project-card__overlay">
+              <a href="#" class="project-card__link">View Live ↗</a>
+              <a href="#" class="project-card__link project-card__link--gh">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Animations</span>
+            </div>
+            <h3 class="project-card__title">CSS Animation Library</h3>
+            <p class="project-card__desc">A curated collection of reusable CSS animations — fade, slide, bounce, and more — documented with live previews and copy-paste code.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="section__container">
+      <div class="contact__grid">
+        <div class="contact__info animate-reveal">
+          <span class="section__label">Get In Touch</span>
+          <h2 class="section__title">Let's Work<br/>Together</h2>
+          <p class="contact__text">
+            I'm actively looking for opportunities at great companies. Whether it's an internship,
+            a fresher role, or a freelance project — I'd love to hear from you.
+          </p>
+          <ul class="contact__details">
+            <li class="contact__detail">
+              <span class="contact__detail-icon">📍</span>
+              <span>Tirupati, Andhra Pradesh</span>
+            </li>
+            <li class="contact__detail">
+              <span class="contact__detail-icon">📧</span>
+              <a href="mailto:harshitha@example.com" class="contact__link">harshitha@example.com</a>
+            </li>
+            <li class="contact__detail">
+              <span class="contact__detail-icon">💼</span>
+              <a href="#" class="contact__link">linkedin.com/in/harshitha</a>
+            </li>
+            <li class="contact__detail">
+              <span class="contact__detail-icon">🐙</span>
+              <a href="#" class="contact__link">github.com/harshitha</a>
+            </li>
+          </ul>
+        </div>
+        <form class="contact__form animate-reveal" style="--delay:0.2s" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="name">Name</label>
+            <input class="form__input" type="text" id="name" placeholder="Your full name" />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" type="email" id="email" placeholder="you@company.com" />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="message">Message</label>
+            <textarea class="form__input form__input--textarea" id="message" rows="5" placeholder="Tell me about the opportunity..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send Message ✉</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__copy">© 2025 Harshitha. Built with ❤️ and CSS Grid.</span>
+      <div class="footer__links">
+        <a href="#" class="footer__link">GitHub</a>
+        <a href="#" class="footer__link">LinkedIn</a>
+        <a href="#" class="footer__link">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme-switcher.js"></script>
+</body>
+</html>

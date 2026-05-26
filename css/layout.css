@@ -1,0 +1,320 @@
+/* ============================================
+   layout.css — CSS Grid & Flexbox Layouts
+   Mobile-first responsive approach
+   ============================================ */
+
+/* ─── Hero Layout (CSS Grid) ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "content"
+    "scroll";
+  align-items: center;
+  padding-top: var(--nav-height);
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
+  position: relative;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  gap: 2rem;
+}
+
+/* Desktop: two-column hero */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "content visual"
+      "scroll  scroll";
+    max-width: 100%;
+    padding-left: max(var(--container-pad), calc((100vw - var(--container-width)) / 2));
+    padding-right: max(var(--container-pad), calc((100vw - var(--container-width)) / 2));
+  }
+}
+
+.hero__bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__content {
+  grid-area: content;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 3rem 0 2rem;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__title-line { display: block; }
+
+.hero__title-line--accent {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-primary);
+  text-stroke: 2px var(--color-primary);
+  filter: drop-shadow(0 0 20px var(--color-primary));
+}
+
+[data-theme="light"] .hero__title-line--accent {
+  -webkit-text-stroke: 2px var(--color-primary);
+}
+
+.hero__bio {
+  max-width: 480px;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ─── Hero Visual (Code Block) ─── */
+.hero__visual {
+  grid-area: visual;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.hero__code-block {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.hero__code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--color-bg-card-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__code-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-left: 0.5rem;
+}
+
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.dot--red    { background: #ff5f57; }
+.dot--yellow { background: #febc2e; }
+.dot--green  { background: #28c840; }
+
+.hero__code {
+  padding: 1.5rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.token-selector { color: var(--color-accent-2); }
+.token-property { color: var(--color-accent);   padding-left: 1rem; }
+.token-value    { color: var(--color-green);     }
+
+/* Floating skill badges */
+.hero__badge {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  background: var(--color-bg-card-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  animation: floatBadge 3s ease-in-out infinite;
+}
+
+.hero__badge--react  { top: 15%;  right: 4%;  animation-delay: 0s;    color: #61dafb; border-color: rgba(97,218,251,0.25); }
+.hero__badge--node   { bottom: 20%; left: 2%;  animation-delay: 1s;    color: #84ba64; border-color: rgba(132,186,100,0.25); }
+.hero__badge--css    { top: 50%;  right: 0%;  animation-delay: 0.5s;  color: var(--color-accent); border-color: rgba(252,92,125,0.25); }
+
+.hero__scroll-indicator {
+  grid-area: scroll;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.hero__scroll-line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-text-dim), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── Skills Grid Layout ─── */
+.skills {
+  background: var(--color-bg);
+}
+
+/* Subtle background for skills section */
+.skills::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -100px; right: -100px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skills { position: relative; overflow: hidden; }
+.skills .section__container { position: relative; z-index: 1; }
+
+/* CSS Grid: Auto-fill responsive layout */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Featured card spans 2 columns on wider screens */
+@media (min-width: 700px) {
+  .skill-card--featured {
+    grid-column: span 2;
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .skill-card--featured .skill-card__icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+}
+
+/* ─── Projects Grid Layout ─── */
+.projects {
+  background: var(--color-bg-card-2);
+  position: relative;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  gap: 1.25rem;
+}
+
+/* 
+  Desktop layout:
+  [ Large Card ] [ Card 2 ]
+  [ Card 3     ] [ Wide Card (span 2) ]
+  Wait — use explicit grid placement:
+  Row 1: large(span 2 cols) | cards 2
+  Row 2: card 3             | wide(span 1)
+*/
+@media (min-width: 700px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .projects__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .project-card--large { grid-column: span 2; }
+  .project-card--wide  { grid-column: span 2; }
+}
+
+/* ─── Contact Layout ─── */
+.contact {
+  background: var(--color-bg);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    gap: 4rem;
+  }
+}
+
+/* ─── Responsive Adjustments ─── */
+@media (max-width: 899px) {
+  .hero__visual { display: none; } /* Hide code block on mobile for cleaner hero */
+}
+
+@media (max-width: 500px) {
+  .hero__cta { flex-direction: column; align-items: flex-start; }
+  .hero__title { font-size: clamp(3rem, 14vw, 4.5rem); }
+  .skills__grid { grid-template-columns: 1fr; }
+}
